@@ -18,6 +18,5 @@ public class DeceasedPacket {
         S2C_SyncSingleTeleportEntriesPacket.register();
         S2C_SyncBulkTeleportEntriesPacket.register();
         S2C_RemoveTeleportEntryPacket.register();
-        S2C_NoticePacket.register();
     }
 }

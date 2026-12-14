@@ -4,8 +4,8 @@ import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
+import kr.pyke.cuekit.api.Cue;
 import kr.pyke.deceased_croa.registry.component.ModComponents;
-import kr.pyke.deceased_croa.type.NOTICE_TYPE;
 import kr.pyke.deceased_croa.util.MessageUtil;
 import net.minecraft.commands.CommandBuildContext;
 import net.minecraft.commands.CommandSourceStack;
@@ -34,7 +34,7 @@ public class NoticeCommand {
         // 명령어에 적은 \n 을 실제 줄바꿈으로 바꾸고, 새 줄은 기본색으로 시작한다
         String message = StringArgumentType.getString(context, "message").replaceAll(" *\\\\n *", "\n§r");
 
-        MessageUtil.sendNotice(server.getPlayerList().getPlayers(), NOTICE_TYPE.NOTICE, "공지", message);
+        Cue.notice("공지", message).send(server);
 
         return 1;
     }

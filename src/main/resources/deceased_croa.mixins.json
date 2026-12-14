@@ -6,7 +6,6 @@
         "server.ServerLevelMixin"
     ],
     "client": [
-        "client.ChatComponentMixin",
         "client.GuiMixin",
         "client.SoundEngineMixin",
         "client.SoundManagerAccessor",

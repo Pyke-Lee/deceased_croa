@@ -1,5 +1,7 @@
 package kr.pyke.deceased_croa.handler;
 
+import kr.pyke.cuekit.api.Cue;
+import kr.pyke.cuekit.api.CueTheme;
 import kr.pyke.deceased_croa.DeceasedCroa;
 import kr.pyke.mailbox.data.MailboxData;
 import kr.pyke.mailbox.registry.component.MailBoxAPI;
@@ -15,7 +17,6 @@ import kr.pyke.randombox.registry.item.randombox.RandomBoxItem;
 import kr.pyke.deceased_croa.registry.mob_effect.ModEffects;
 import kr.pyke.deceased_croa.registry.sound.ModSounds;
 import kr.pyke.deceased_croa.type.HORDE_TYPE;
-import kr.pyke.deceased_croa.type.NOTICE_TYPE;
 import kr.pyke.deceased_croa.util.MessageUtil;
 import kr.pyke.integration.event.DonationReceivedCallback;
 import kr.pyke.type.PLATFORM;
@@ -88,16 +89,16 @@ public class DonationEventHandler {
             // 3만원 (300개)
             if (30000 == krwAmount) {
                 player.addEffect(new MobEffectInstance(ModEffects.AGGRO, 20 * 60, 0, false, true, true));
-                sendEventNotice(player, NOTICE_TYPE.DISASTER, "인간 사이렌",
-                    String.format("§a%s§r님이 §b%s§r님에게 §e%s§r로 발동", sender, name, notification));
+                sendEventNotice(player, CueTheme.DISASTER, "인간 사이렌",
+                    Cue.text("§a%s§r님이 §b%s§r님에게 §e%s§r로 발동", sender, player.getDisplayName(), notification));
                 sendPersonalMessage(player, "지속적으로 소음이 발생하여 주변 몬스터들의 주의를 끕니다.");
             }
 
             // 4.4만원 (444개)
             if ((44400 == krwAmount && platform == PLATFORM.SOOP) || (44000 == krwAmount && platform == PLATFORM.CHZZK)) {
                 HordeManager.startHorde(player, HORDE_TYPE.NORMAL, 1);
-                sendEventNotice(player, NOTICE_TYPE.DISASTER, "호드 나이트",
-                    String.format("§a%s§r님이 §b%s§r님에게 §e%s§r로 발동", sender, name, notification));
+                sendEventNotice(player, CueTheme.DISASTER, "호드 나이트",
+                    Cue.text("§a%s§r님이 §b%s§r님에게 §e%s§r로 발동", sender, player.getDisplayName(), notification));
                 S2C_PlaySoundPacket.send(player, ModSounds.NORMAL_HORDES, 1.f, 1.f);
                 player.addEffect(new MobEffectInstance(MobEffects.DARKNESS, 20 * 5, 0, false, true, true));
             }
@@ -108,16 +109,16 @@ public class DonationEventHandler {
 
                 MailboxData mailboxData = MailboxData.create(itemStack.copy());
                 MailBoxAPI.addMail(player, mailboxData, false);
-                sendEventNotice(player, NOTICE_TYPE.GIFT, "크로아 상자 12개",
-                    String.format("§a%s§r님이 §b%s§r님에게 §e%s§r를 후원\n감사합니다!", sender, name, notification));
+                sendEventNotice(player, CueTheme.GIFT, "크로아 상자 12개",
+                    Cue.text("§a%s§r님이 §b%s§r님에게 §e%s§r를 후원\n감사합니다!", sender, player.getDisplayName(), notification));
                 S2C_PlaySoundPacket.send(player, ModSounds.COIN, 2.f, 1.f);
             }
 
             // 20만원 (2000개)
             if (200000 == krwAmount) {
                 HordeManager.startHorde(player, HORDE_TYPE.SPECIAL, 1);
-                sendEventNotice(player, NOTICE_TYPE.DISASTER, "좀비 대재앙",
-                    String.format("§a%s§r님이 §b%s§r님에게 §e%s§r로 발동", sender, name, notification));
+                sendEventNotice(player, CueTheme.DISASTER, "좀비 대재앙",
+                    Cue.text("§a%s§r님이 §b%s§r님에게 §e%s§r로 발동", sender, player.getDisplayName(), notification));
                 S2C_PlaySoundPacket.send(player, SoundEvents.WITHER_DEATH, 1.f, 1.f);
                 player.addEffect(new MobEffectInstance(MobEffects.DARKNESS, 20 * 5, 0, false, true, true));
             }
@@ -134,8 +135,8 @@ public class DonationEventHandler {
                     S2C_PlaySoundPacket.send(target, ModSounds.HORDE, 3.f, 1.f);
                     target.addEffect(new MobEffectInstance(MobEffects.DARKNESS, 20 * 5, 0, false, true, true));
                 }
-                sendEventNotice(player, NOTICE_TYPE.DISASTER, "전체 땅울림",
-                    String.format("§a%s§r님이 §b%s§r님에게 §e%s§r로 발동", sender, name, notification));
+                sendEventNotice(player, CueTheme.DISASTER, "전체 땅울림",
+                    Cue.text("§a%s§r님이 §b%s§r님에게 §e%s§r로 발동", sender, player.getDisplayName(), notification));
             }
         });
     }
@@ -144,11 +145,11 @@ public class DonationEventHandler {
         MessageUtil.sendSystemMessage(player, message);
     }
 
-    private static void sendEventNotice(ServerPlayer player, NOTICE_TYPE type, String title, String message) {
+    private static void sendEventNotice(ServerPlayer player, CueTheme theme, String title, Component message) {
         MinecraftServer server = player.level().getServer();
         if (server == null) { return; }
 
-        MessageUtil.sendNotice(server.getPlayerList().getPlayers(), type, title, message);
+        Cue.notice(title, message).theme(theme).send(server);
     }
 
     private static ItemStack createRandomBox(String boxID, int amount) {

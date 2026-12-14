@@ -29,9 +29,10 @@ dependencies {
 	// Fabric API. This is technically optional, but you probably want it anyway.
 	modImplementation("net.fabricmc.fabric-api:fabric-api:${providers.gradleProperty("fabric_api_version").get()}")
 
-	// CheeseBridge (multiversion), DisplayName, MailBox, RandomBox (Local)
+	// CheeseBridge (multiversion), CueKit, DisplayName, MailBox, RandomBox (Local)
 	modImplementation(files(
 		"libs/cheese-bridge-1.4.1+fabric-1.20.1.jar",
+		"libs/cuekit-0.1.0+fabric-1.20.1.jar",
 		"libs/displayname-1.20.1-0.1.0.jar",
 		"libs/mailbox-0.1.0+mc1.20.1.jar",
 		"libs/random-box-0.2.0+mc1.20.1.jar"
