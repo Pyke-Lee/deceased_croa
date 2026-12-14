@@ -5,12 +5,13 @@ import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import com.mojang.brigadier.suggestion.SuggestionProvider;
-import kr.pyke.PykeLib;
 import kr.pyke.deceased_croa.data.TeleportData;
 import kr.pyke.deceased_croa.network.pakcet.s2c.S2C_RemoveTeleportEntryPacket;
 import kr.pyke.deceased_croa.network.pakcet.s2c.S2C_SyncSingleTeleportEntriesPacket;
 import kr.pyke.deceased_croa.registry.item.ModItems;
-import kr.pyke.util.constants.COLOR;
+import kr.pyke.deceased_croa.util.MessageUtil;
+import kr.pyke.mailbox.data.MailboxData;
+import kr.pyke.mailbox.registry.component.MailBoxAPI;
 import net.minecraft.commands.CommandBuildContext;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
@@ -49,10 +50,12 @@ public class TeleportCommand {
         ItemStack itemStack = new ItemStack(ModItems.GREEN_RUNE);
         itemStack.getOrCreateTag().putString("teleport_id", "shop");
 
-        if (player.addItem(itemStack)) {
-            player.drop(itemStack, true);
+        player.getInventory().add(itemStack);
+        MessageUtil.sendSystemMessage(player, "상점 이동의 룬을 지급 받으셨습니다.");
+        if (!itemStack.isEmpty()) {
+            MailBoxAPI.addMail(player, MailboxData.create(itemStack), false);
+            MessageUtil.sendSystemMessage(player, "인벤토리가 가득 차 우편함으로 보냈습니다. §e/우편함§r에서 받아주세요.");
         }
-        PykeLib.sendSystemMessage(player, COLOR.LIME.getColor(), "상점 이동의 룬을 지급 받으셨습니다.");
 
         return 1;
     }
@@ -66,7 +69,7 @@ public class TeleportCommand {
         TeleportData teleportData = TeleportData.getServerState(context.getSource().getServer());
 
         teleportData.put(id, teleportEntry);
-        PykeLib.sendSystemMessage(player, COLOR.LIME.getColor(), String.format("순간이동 지점 %s(이)가 추가 되었습니다. (id: %s)", displayName, id));
+        MessageUtil.sendSystemMessage(player, String.format("순간이동 지점 %s(이)가 추가 되었습니다. (id: %s)", displayName, id));
         S2C_SyncSingleTeleportEntriesPacket.send(player, id, teleportEntry);
         return 1;
     }
@@ -79,13 +82,13 @@ public class TeleportCommand {
 
         TeleportData.TeleportEntry teleportEntry = teleportData.get(id);
         if (teleportEntry == null) {
-            PykeLib.sendSystemMessage(player, COLOR.RED.getColor(), String.format("순간이동 지점이 존재하지 않습니다. (id: %s)", id));
+            MessageUtil.sendSystemMessage(player, String.format("순간이동 지점이 존재하지 않습니다. (id: %s)", id));
             return 0;
         }
 
         teleportData.remove(id);
         S2C_RemoveTeleportEntryPacket.send(player, id);
-        PykeLib.sendSystemMessage(player, COLOR.RED.getColor(), String.format("순간이동 지점 %s(이)가 삭제 되었습니다. (id: %s)", teleportEntry.displayName(), id));
+        MessageUtil.sendSystemMessage(player, String.format("순간이동 지점 %s(이)가 삭제 되었습니다. (id: %s)", teleportEntry.displayName(), id));
         return 1;
     }
 }

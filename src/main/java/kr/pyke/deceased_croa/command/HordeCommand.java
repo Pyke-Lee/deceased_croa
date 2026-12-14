@@ -5,14 +5,13 @@ import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import com.mojang.brigadier.suggestion.SuggestionProvider;
-import kr.pyke.PykeLib;
 import kr.pyke.deceased_croa.config.ConfigLoader;
 import kr.pyke.deceased_croa.handler.DonationEventHandler;
 import kr.pyke.deceased_croa.manager.HordeManager;
 import kr.pyke.deceased_croa.network.pakcet.s2c.S2C_PlaySoundPacket;
 import kr.pyke.deceased_croa.registry.sound.ModSounds;
 import kr.pyke.deceased_croa.type.HORDE_TYPE;
-import kr.pyke.util.constants.COLOR;
+import kr.pyke.deceased_croa.util.MessageUtil;
 import net.minecraft.commands.CommandBuildContext;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
@@ -53,7 +52,7 @@ public class HordeCommand {
         HORDE_TYPE hordeType = HORDE_TYPE.fromID(type);
 
         for (ServerPlayer target : targets) {
-            HordeManager.startHorde(target.serverLevel(), target, hordeType);
+            HordeManager.startHorde(target, hordeType, targets.size());
             if (hordeType == HORDE_TYPE.NORMAL) {
                 DonationEventHandler.sendTitle(target, "§c[!] 경고 [!]", "일반 호드 이벤트 발생!", 20, 60, 20);
                 S2C_PlaySoundPacket.send(target, ModSounds.NORMAL_HORDES, 1.f, 1.f);
@@ -64,7 +63,7 @@ public class HordeCommand {
             }
             target.addEffect(new MobEffectInstance(MobEffects.DARKNESS, 20 * 5, 0, false, true, true));
         }
-        PykeLib.sendSystemMessage(player, COLOR.LIME.getColor(), String.format("§e%s§r명에게 호드 이벤트를 발생시켰습니다.", targets.size()));
+        MessageUtil.sendSystemMessage(player, String.format("§e%s§r명에게 호드 이벤트를 발생시켰습니다.", targets.size()));
 
         return 1;
     }
@@ -73,7 +72,7 @@ public class HordeCommand {
         ServerPlayer player = context.getSource().getPlayerOrException();
 
         ConfigLoader.load();
-        PykeLib.sendSystemMessage(player, COLOR.LIME.getColor(), "CONFIG 로드가 완료되었습니다.");
+        MessageUtil.sendSystemMessage(player, "CONFIG 로드가 완료되었습니다.");
 
         return 1;
     }

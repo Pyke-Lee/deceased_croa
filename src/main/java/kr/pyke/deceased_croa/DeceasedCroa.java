@@ -2,14 +2,10 @@ package kr.pyke.deceased_croa;
 
 import kr.pyke.deceased_croa.command.*;
 import kr.pyke.deceased_croa.config.ConfigLoader;
-import kr.pyke.deceased_croa.handler.DonationEventHandler;
-import kr.pyke.deceased_croa.handler.ServerLivingEntityEventHandler;
-import kr.pyke.deceased_croa.handler.ServerPlayConnectionEventHandler;
-import kr.pyke.deceased_croa.handler.ServerTickEventHandler;
-import kr.pyke.deceased_croa.manager.RandomBoxManager;
+import kr.pyke.deceased_croa.handler.*;
+import kr.pyke.deceased_croa.manager.HordeManager;
 import kr.pyke.deceased_croa.network.DeceasedPacket;
 import kr.pyke.deceased_croa.registry.item.ModItems;
-import kr.pyke.deceased_croa.registry.menu.ModMenus;
 import kr.pyke.deceased_croa.registry.mob_effect.ModEffects;
 import kr.pyke.deceased_croa.registry.sound.ModSounds;
 import kr.pyke.deceased_croa.registry.tab.ModCreativeTabs;
@@ -28,14 +24,16 @@ public class DeceasedCroa implements ModInitializer {
 	@Override
 	public void onInitialize() {
 		ServerLifecycleEvents.SERVER_STARTING.register(server -> SERVER_INSTANCE = server);
-		ServerLifecycleEvents.SERVER_STOPPED.register(server -> SERVER_INSTANCE = null);
+		ServerLifecycleEvents.SERVER_STOPPED.register(server -> {
+			SERVER_INSTANCE = null;
+			HordeManager.clear();
+		});
 
 		ConfigLoader.load();
 
 		ModEffects.register();
 		ModItems.register();
 		ModCreativeTabs.register();
-		ModMenus.register();
 		ModSounds.register();
 
 		DeceasedPacket.registerServer();
@@ -45,12 +43,7 @@ public class DeceasedCroa implements ModInitializer {
 		ServerPlayConnectionEventHandler.register();
 		ServerTickEventHandler.register();
 
-		ServerLifecycleEvents.SERVER_STARTING.register(server -> RandomBoxManager.reload());
-
 		CommandRegistrationCallback.EVENT.register(RankingCommand::register);
-		CommandRegistrationCallback.EVENT.register(MailboxCommand::register);
-		CommandRegistrationCallback.EVENT.register(RandomBoxCommand::register);
-		CommandRegistrationCallback.EVENT.register(DisplayNameCommand::register);
 		CommandRegistrationCallback.EVENT.register(HordeCommand::register);
 		CommandRegistrationCallback.EVENT.register(TeleportCommand::register);
 		CommandRegistrationCallback.EVENT.register(GameTimeCommand::register);

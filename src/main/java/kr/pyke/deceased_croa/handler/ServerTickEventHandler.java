@@ -17,7 +17,7 @@ public class ServerTickEventHandler {
                 RankingCommand.ranking(server.getPlayerList());
             }
 
-            HordeManager.tick();
+            HordeManager.tick(server);
         });
     }
 }

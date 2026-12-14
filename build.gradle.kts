@@ -7,7 +7,6 @@ version = providers.gradleProperty("mod_version").get()
 group = providers.gradleProperty("maven_group").get()
 
 repositories {
-	maven { url = uri("https://jitpack.io") }
 	maven {
 		name = "ParchmentMC"
 		url = uri("https://maven.parchmentmc.org")
@@ -30,11 +29,13 @@ dependencies {
 	// Fabric API. This is technically optional, but you probably want it anyway.
 	modImplementation("net.fabricmc.fabric-api:fabric-api:${providers.gradleProperty("fabric_api_version").get()}")
 
-	// Pyke Lib
-	modImplementation("com.github.Pyke-Lee:PykeLib:${providers.gradleProperty("pyke_lib_version").get()}")
-
-	// CheeseBridge
-	modImplementation("com.github.erudites-dev:CheeseBridge:${providers.gradleProperty("cheese_bridge_version").get()}")
+	// CheeseBridge (multiversion), DisplayName, MailBox, RandomBox (Local)
+	modImplementation(files(
+		"libs/cheese-bridge-1.4.1+fabric-1.20.1.jar",
+		"libs/displayname-1.20.1-0.1.0.jar",
+		"libs/mailbox-0.1.0+mc1.20.1.jar",
+		"libs/random-box-0.2.0+mc1.20.1.jar"
+	))
 
 	// Cardinal Components API
 	val ccaVersion = property("cca_version") as String

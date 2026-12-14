@@ -4,9 +4,8 @@ import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.arguments.BoolArgumentType;
 import com.mojang.brigadier.arguments.FloatArgumentType;
 import com.mojang.brigadier.context.CommandContext;
-import kr.pyke.PykeLib;
 import kr.pyke.deceased_croa.data.GameTimeController;
-import kr.pyke.util.constants.COLOR;
+import kr.pyke.deceased_croa.util.MessageUtil;
 import net.minecraft.commands.CommandBuildContext;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
@@ -77,7 +76,7 @@ public class GameTimeCommand {
     private static void feedback(CommandContext<CommandSourceStack> ctx, String message) {
         ServerPlayer player = ctx.getSource().getPlayer();
         if (player != null) {
-            PykeLib.sendSystemMessage(player, COLOR.LIME.getColor(), message);
+            MessageUtil.sendSystemMessage(player, message);
         }
     }
 

@@ -2,8 +2,8 @@ package kr.pyke.deceased_croa.client.gui.screen;
 
 import com.mojang.blaze3d.systems.RenderSystem;
 import kr.pyke.deceased_croa.DeceasedCroa;
-import kr.pyke.deceased_croa.client.cache.ClientCache;
 import kr.pyke.deceased_croa.network.pakcet.c2s.C2S_TeleportToPlayerPacket;
+import kr.pyke.displayname.client.cache.DisplayNameCache;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.multiplayer.PlayerInfo;
@@ -67,7 +67,7 @@ public class TeleportScreen extends Screen {
         this.scrollOffset = 0;
 
         UUID self = this.minecraft.player != null ? this.minecraft.player.getUUID() : null;
-        for (Map.Entry<UUID, String> entry : ClientCache.getDisplayNames().entrySet()) {
+        for (Map.Entry<UUID, String> entry : DisplayNameCache.CACHE.entrySet()) {
             if (self != null && entry.getKey().equals(self)) { continue; }
             if (this.minecraft.getConnection() == null) { continue; }
             if (this.minecraft.getConnection().getPlayerInfo(entry.getKey()) == null) { continue; }

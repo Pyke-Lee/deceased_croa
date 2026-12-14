@@ -4,11 +4,10 @@ import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.arguments.IntegerArgumentType;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
-import kr.pyke.PykeLib;
 import kr.pyke.deceased_croa.network.pakcet.s2c.S2C_SyncRankingPacket;
 import kr.pyke.deceased_croa.registry.component.ModComponents;
 import kr.pyke.deceased_croa.registry.component.info.IDeceasedInfo;
-import kr.pyke.util.constants.COLOR;
+import kr.pyke.deceased_croa.util.MessageUtil;
 import net.minecraft.commands.CommandBuildContext;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
@@ -61,7 +60,7 @@ public class RankingCommand {
         for (ServerPlayer target : targets) {
             ModComponents.DECEASED_INFO.get(target).setMonsterKillCount(value);
         }
-        PykeLib.sendSystemMessage(serverPlayer, COLOR.LIME.getColor(), String.format("§e%s§r명의 킬 카운트를 설정하였습니다.", targets.size()));
+        MessageUtil.sendSystemMessage(serverPlayer, String.format("§e%s§r명의 킬 카운트를 설정하였습니다.", targets.size()));
 
         return 1;
     }
@@ -74,7 +73,7 @@ public class RankingCommand {
         for (ServerPlayer target : targets) {
             ModComponents.DECEASED_INFO.get(target).setHighMonsterKillCount(value);
         }
-        PykeLib.sendSystemMessage(serverPlayer, COLOR.LIME.getColor(), String.format("§e%s§r명의 최대 킬 카운트를 설정하였습니다.", targets.size()));
+        MessageUtil.sendSystemMessage(serverPlayer, String.format("§e%s§r명의 최대 킬 카운트를 설정하였습니다.", targets.size()));
 
         return 1;
     }
@@ -83,12 +82,12 @@ public class RankingCommand {
         ServerPlayer serverPlayer = context.getSource().getPlayerOrException();
         Collection<ServerPlayer> targets = EntityArgument.getPlayers(context, "targets");
 
-        PykeLib.sendSystemMessage(serverPlayer, COLOR.LIME.getColor(), "");
+        MessageUtil.sendSystemMessage(serverPlayer, "");
         for (ServerPlayer target : targets) {
             IDeceasedInfo info = ModComponents.DECEASED_INFO.get(target);
-            PykeLib.sendSystemMessage(serverPlayer, COLOR.LIME.getColor(), String.format("§b%s§r의 정보 | 현재: §e%s§r마리 / 최대: §e%s§r마리", target.getDisplayName().getString(), info.getMonsterKillCount(), info.getHighMonsterKillCount()));
+            MessageUtil.sendSystemMessage(serverPlayer, String.format("§b%s§r의 정보 | 현재: §e%s§r마리 / 최대: §e%s§r마리", target.getDisplayName().getString(), info.getMonsterKillCount(), info.getHighMonsterKillCount()));
         }
-        PykeLib.sendSystemMessage(serverPlayer, COLOR.LIME.getColor(), "");
+        MessageUtil.sendSystemMessage(serverPlayer, "");
 
         return 1;
     }
@@ -99,7 +98,7 @@ public class RankingCommand {
 
         ranking(players);
 
-        PykeLib.sendSystemMessage(players.getPlayers(), COLOR.LIME.getColor(), "§6[SYSTEM]§r 몬스터 처치 랭킹이 갱신되었습니다.");
+        MessageUtil.sendSystemMessage(players.getPlayers(), "§6[SYSTEM]§r 몬스터 처치 랭킹이 갱신되었습니다.");
 
         return 1;
     }

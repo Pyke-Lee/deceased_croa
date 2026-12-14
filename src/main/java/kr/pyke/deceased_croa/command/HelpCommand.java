@@ -3,7 +3,7 @@ package kr.pyke.deceased_croa.command;
 import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
-import kr.pyke.PykeLib;
+import kr.pyke.deceased_croa.util.MessageUtil;
 import net.minecraft.commands.CommandBuildContext;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
@@ -19,7 +19,7 @@ public class HelpCommand {
         MinecraftServer server = context.getSource().getServer();
         ServerPlayer player = context.getSource().getPlayerOrException();
 
-        PykeLib.sendBroadcastMessage(server.getPlayerList().getPlayers(), 16725868, String.format("§b%s§r님이 도움을 요청합니다!", player.getDisplayName().getString()));
+        MessageUtil.sendBroadcastMessage(server.getPlayerList().getPlayers(), String.format("§b%s§r님이 도움을 요청합니다!", player.getDisplayName().getString()));
 
         return 1;
     }

@@ -4,7 +4,6 @@ import kr.pyke.deceased_croa.DeceasedCroa;
 import kr.pyke.deceased_croa.registry.item.coin.Coin;
 import kr.pyke.deceased_croa.registry.item.food.ModFoods;
 import kr.pyke.deceased_croa.registry.item.food.galic_bread.GalicBread;
-import kr.pyke.deceased_croa.registry.item.randombox.RandomBoxItem;
 import kr.pyke.deceased_croa.registry.item.rune.ReturnRune;
 import kr.pyke.deceased_croa.registry.item.rune.TeleportRune;
 import kr.pyke.deceased_croa.registry.item.rune.WarpRune;
@@ -16,7 +15,6 @@ import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
 
 public class ModItems {
-    public static final Item RANDOM_BOX = register("random_box", new RandomBoxItem(new Item.Properties().stacksTo(64)));
     public static final Item CROA_COIN = register("coin/croa", new Coin(new Item.Properties().stacksTo(64)));
     public static final Item GREEN_RUNE = register("rune/green", new WarpRune(new Item.Properties().stacksTo(64)));
     public static final Item RED_RUNE = register("rune/red", new ReturnRune(new Item.Properties().stacksTo(64)));

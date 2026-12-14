@@ -17,14 +17,17 @@
 	"mixins": [ "deceased_croa.mixins.json" ],
 	"custom": {
 		"cardinal-components": [
-			"deceased_croa:deceased_info",
-			"deceased_croa:mailbox"
+			"deceased_croa:deceased_info"
 		]
 	},
 	"depends": {
 		"fabricloader": ">=0.16.4",
 		"minecraft": "~1.20.1",
 		"java": ">=17",
-		"fabric-api": "*"
+		"fabric-api": "*",
+		"cheese-bridge": ">=1.4.1",
+		"displayname": "*",
+		"mailbox": "*",
+		"random-box": "*"
 	}
 }
