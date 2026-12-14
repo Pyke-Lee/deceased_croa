@@ -149,7 +149,8 @@ public class DonationEventHandler {
         MinecraftServer server = player.level().getServer();
         if (server == null) { return; }
 
-        Cue.notice(title, message).theme(theme).send(server);
+        // 나와 있던 공지를 멈추고 바로 띄운다. 후원끼리는 나중 것이 덮어쓴다
+        Cue.notice(title, message).theme(theme).interrupt().send(server);
     }
 
     private static ItemStack createRandomBox(String boxID, int amount) {
